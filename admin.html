@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مدیریت — محک</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html"><div class="logo"><img id="first-logo" src="assit/logo/photo_2025-09-06_12-14-28.jpg" alt=""></div><div class="brand-text"><h1>محـک</h1></div></a>
+      <div class="header-mid"><div class="contact-icons"></div></div>
+      <div class="header-right"><a href="cart.html" class="icon-btn">🛒</a></div>
+    </div>
+  </header>
+
+  <main class="container admin-page">
+    <h2>پنل مدیریت (نسخهٔ نمونه)</h2>
+    <p class="muted">در این پنل می‌تونی محصولات رو اضافه/ویرایش/حذف کنی. (داده‌ها در localStorage ذخیره می‌شوند)</p>
+
+    <section class="section">
+      <form id="productForm" class="admin-form">
+        <input name="id" placeholder="id (مثلا p10)" required />
+        <input name="title" placeholder="عنوان محصول" required />
+        <input name="price" placeholder="قیمت (افغانی)" type="text" required />
+        <input name="img" placeholder="URL عکس" />
+
+        <!-- 🔹 بخش آپلود عکس -->
+        <input type="file" id="imgFile" accept="image/*" style="margin:10px 0" />
+
+        <textarea name="desc" placeholder="توضیحات"></textarea>
+
+        <!-- 🔽 انتخاب دسته‌بندی‌ها -->
+        <fieldset style="margin:10px 0">
+          <legend>دسته‌بندی محصول</legend>
+          <label><input type="checkbox" name="type" value="women"> زنانه</label>
+          <label><input type="checkbox" name="type" value="men"> مردانه</label>
+          <label><input type="checkbox" name="type" value="occasions"> مناسبت‌ها</label>
+          <label><input type="checkbox" name="type" value="best"> پرفروش</label>
+          <label><input type="checkbox" name="type" value="budget"> اقتصادی</label>
+          <label><input type="checkbox" name="type" value="plants"> گل و گیاه</label>
+          <label><input type="checkbox" name="type" value="romantic"> عاشقانه</label>
+        </fieldset>
+        
+
+        <div>
+          <button type="submit" class="btn">ذخیره/افزودن</button> 
+          <button id="resetProducts" class="btn ghost" type="button">ریست به نمونه</button>
+        </div>
+      </form>
+
+      <div class="admin-list">
+        <h3>محصولات</h3>
+        <div id="adminProducts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">آدرس محک :</h4>
+        <p style="font-size: 1.3rem; color: white;"> افعانستان , هرات  — چهار راهی امریت ابریشم پلازا _ مغازه ای شماره ۴۲</p>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/instagram-square.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/telegram.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/facebook-messenger.svg" alt=""></button>
+      </div>
+    
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">تماس</h4>
+        <p style="font-size: 1.3rem; color: white;">تلفن: 0791094423 </p>
+        <p style="font-size: 1.3rem; color: white;">ایمیل: mahak-onlineshop1@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', ()=>{
+      initAdmin();
+      syncCartBadge();
+    });
+
+    // 🔹 آپلود عکس: فقط اضافه شد
+    document.getElementById("imgFile").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.querySelector('input[name="img"]').value = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // تغییر در initAdmin برای ذخیره دسته‌بندی‌ها
+    function initAdmin() {
+
+      
+      const form = document.getElementById('productForm');
+      const listEl = document.getElementById('adminProducts');
+      if (!form) return;
+
+      function refreshList() {
+        const products = loadProducts();
+        listEl.innerHTML = products.map(p => `
+          <div style="padding:8px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>${p.title}</strong>
+              <div class="muted">${p.id} • ${currency(p.price)} • ${p.type.join(', ')}</div>
+            </div>
+            <div>
+              <button class="btn ghost admin-edit" data-id="${p.id}">ویرایش</button>
+              <button class="btn ghost admin-delete" data-id="${p.id}">حذف</button>
+            </div>
+          </div>`).join('');
+
+        document.querySelectorAll('.admin-delete').forEach(b => b.addEventListener('click', e => {
+          const id = e.target.dataset.id;
+          const products = loadProducts().filter(p => p.id !== id);
+          saveProducts(products); refreshList(); alert('حذف شد');
+        }));
+
+        document.querySelectorAll('.admin-edit').forEach(b => b.addEventListener('click', e => {
+          const id = e.target.dataset.id;
+          const p = loadProducts().find(x => x.id === id);
+          form.id.value = p.id; 
+          form.title.value = p.title; 
+          form.price.value = p.price; 
+          form.img.value = p.img; 
+          form.desc.value = p.desc;
+
+          // پر کردن دسته‌بندی‌ها
+          form.querySelectorAll('input[name="type"]').forEach(cb => {
+            cb.checked = p.type.includes(cb.value);
+          });
+        }));
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(form);
+
+        const types = fd.getAll('type'); 
+        const newP = { 
+          id: fd.get('id'),
+          title: fd.get('title'),
+          price: Number(fd.get('price')),
+          img: fd.get('img') || '',
+          desc: fd.get('desc') || '',
+          type: types.length > 0 ? types : ['other']
+        };
+
+        let products = loadProducts().filter(p => p.id !== newP.id);
+        products.unshift(newP);
+        saveProducts(products);
+        form.reset();
+        refreshList();
+        alert('ذخیره شد');
+      });
+
+      document.getElementById('resetProducts').addEventListener('mousedown', () => {
+        if (confirm('پاک کردن و بازگردانی نمونه‌ها؟')) { 
+          localStorage.removeItem(SAMPLE_PRODUCTS_KEY); 
+          loadProducts(); 
+          refreshList(); 
+        }
+      });
+
+      refreshList();
+    }
+  </script>
+</body>
+</html>

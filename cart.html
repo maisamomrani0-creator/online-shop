@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>سبد خرید — محک</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html"><div class="logo"><img id="first-logo" src="assit/logo/photo_2025-09-06_12-14-28.jpg" alt=""></div><div class="brand-text"><h1>محـک</h1></div></a>
+     
+      <div class="header-right"><a href="cart.html" class="icon-btn">🛒 <span id="cartPageTop" class="badge">0</span></a></div>
+    </div>
+    <nav class="main-nav container"><a class="all-gfit" href="index.html "> صفحه ای اصلی </a></nav>
+  </header>
+
+  <main class="container">
+    <h2>سبد خرید شما</h2>
+    <div id="cartItemsList" class="cart-list"></div>
+    <div class="cart-summary">
+      <div>جمع کل: <strong id="cartSum">۰ تومان</strong></div>
+      <div class="cart-actions">
+        <a href="index.html" class="btn ghost">ادامه خرید</a>
+        <a href="checkout.html" class="btn" ">تسویه حساب</a>
+      </div>
+    </div>
+  </main>
+
+   <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">آدرس محک :</h4>
+        <p style="font-size: 1.3rem; color: white;"> افعانستان , هرات  — چهار راهی امریت ابریشم پلازا _ مغازه ای شماره ۴۲</p>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/instagram-square.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/telegram.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/facebook-messenger.svg" alt=""></button>
+      </div>
+    
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">تماس</h4>
+        <p style="font-size: 1.3rem; color: white;">تلفن: 0791094423 </p>
+        <p style="font-size: 1.3rem; color: white;">ایمیل: mahak-onlineshop1@gmail.com</p>
+      </div>
+    </div>
+   
+  </footer>
+  <script src="js.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', ()=> {
+      renderCartPage();
+      syncCartBadge();
+    });
+  </script>
+</body>
+</html>

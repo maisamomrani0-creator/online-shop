@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسویه حساب — محک</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html"><div class="logo"><img id="first-logo" src="assit/logo/photo_2025-09-06_12-14-28.jpg" alt=""></div><div class="brand-text"><h1>محـک</h1></div></a>
+      <div class="header-mid"><div class="contact-icons"><a href="#">📞</a></div></div>
+      <div class="header-right"><a href="cart.html" class="icon-btn">🛒 <span id="checkoutTop" class="badge">0</span></a></div>
+    </div>
+    <nav class="main-nav container"><a href="index.html">صفحه ای اصلی </a></nav>
+  </header>
+
+  <main class="container">
+    <h2>تسویه حساب</h2>
+    <div class="checkout-grid">
+      <form id="checkoutForm" class="checkout-form">
+        <label>نام و نام خانوادگی<input name="name" required /></label>
+        <label>تلفن<input name="phone" required /></label>
+        <label>آدرس<textarea name="address" required></textarea></label>
+        <label>توضیحات سفارش (اختیاری)<textarea name="note"></textarea></label>
+        <button type="submit" class="btn">پرداخت و ثبت سفارش</button>
+      </form>
+
+      <aside class="order-summary">
+        <h3>خلاصه سفارش</h3>
+        <div id="checkoutItems"></div>
+        <div class="order-total">جمع کل: <strong id="checkoutTotal">۰ تومان</strong></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">آدرس محک :</h4>
+        <p style="font-size: 1.3rem; color: white;"> افعانستان , هرات  — چهار راهی امریت ابریشم پلازا _ مغازه ای شماره ۴۲</p>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/instagram-square.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/telegram.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/facebook-messenger.svg" alt=""></button>
+      </div>
+    
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">تماس</h4>
+        <p style="font-size: 1.3rem; color: white;">تلفن: 0791094423 </p>
+        <p style="font-size: 1.3rem; color: white;">ایمیل: mahak-onlineshop1@gmail.com</p>
+      </div>
+    </div>
+   
+  </footer>
+
+  <script src="js.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', ()=> {
+      renderCheckoutSummary();
+      syncCartBadge();
+      document.getElementById('checkoutForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+        // نمونه: ارسال به سرور بعدی
+        console.log('اطلاعات پرداخت:', data);
+        alert('سفارش ثبت شد (نمونه). در نسخهٔ بعدی به سرور ارسال خواهد شد.');
+        clearCart();
+        location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

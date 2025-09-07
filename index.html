@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>محک — فروشگاه هدیه</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html">
+        <div class="logo"><img id="first-logo" src="assit/logo/photo_2025-09-06_12-14-28.jpg" alt=""></div>
+        <div class="brand-text">
+          <h1 style="font-size: 1.5rem;">محـک</h1>
+          <p style="font-size: 1.5rem;">فروشگاه آنلاین هدیه</p>
+        </div>
+      </a>
+
+      <div class="header-mid">
+        <div class="contact-icons">
+
+
+
+        </div>
+
+        <div class="search-wrap">
+          <input id="globalSearch" placeholder="جستجو در محصولات..." />
+          <span class="poniter" id="searchBtn">🔎</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a id="sabad" href="cart.html" class="icon-btn">سبد خرید <span id="topCartCount" class="badge">0</span></a>
+        <a href="admin.html" class="icon-btn admin-link"> مدیریت</a>
+      </div>
+    </div>
+
+    <!-- NAV: دسته‌بندی‌ها -->
+    <main  id=".main-nav a">
+      <nav class="main-nav container">
+
+        <a href="index.html" class="all-gfit">صفحه ای اصلی</a>
+
+        <select class="all-gfit">
+          <a href="category.html?type=men" class="all-gfit">
+            <span class="font-size">
+            <option class="all-gfit">هدیه برای آقایان</option>
+             <option class="all-gfit"> روز پدر</option>
+            <option class="all-gfit">روز برادر</option>
+            <option class="all-gfit"> روز شوهر </option>
+            <option class="all-gfit"> پارتنر</option>
+            <option class="all-gfit"> روز فرزند </option>
+
+            </span>
+          </a>
+        </select>
+
+        <select class="all-gfit">
+          <a href="category.html?type=women" class="all-gfit">
+            <span class="font-size">
+            <option class="all-gfit">هدیه برای خانم‌ها</option>
+            <option class="all-gfit">روز مادر </option>
+            <option class="all-gfit">روز زن</option>
+            <option class="all-gfit">پارتنر</option>
+            <option class="all-gfit">نامزد</option>
+            <option class="all-gfit">دختر</option>
+            
+            </span>
+          </a>
+        </select>
+
+        <select class="all-gfit">
+          <a href="category.html?type=budget" class="all-gfit">
+            <span class="font-size">
+            <option>هدیه بر اساس بودجه</option>
+            <option>زیر ۵ هزار افغانی</option>
+            <option> ۲۰۰۰ - ۳۰۰۰ هزار افغانی </option>
+            <option> ۱۰۰ -۲۰۰۰ هزار افغانی </option>
+            <option>بلای ۵۰۰۰ هزار اففانی</option>
+          </span>
+          </a>
+        </select>
+
+        <select class="all-gfit">
+          <a href="category.html?type=best" class="all-gfit">
+            <span class="font-size">
+            <option>مناسبت‌ها</option>
+            <option>جشن تولد</option>
+            <option> جشن فارغ التحصیلی</option>
+            <option>ولنتاین</option>
+            <option>روز پدر</option>
+            <option>روز مادر</option>
+            <option>روز خواهر</option>
+            <option>روز برادر</option>
+            <option>روز معلم</option>
+            <option>روز مرد</option>
+            <option>روز زن</option>
+          </span>
+          </a>
+        </select>
+
+      </nav>
+    </main>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- Hero / بنر بزرگ -->
+    <section class="hero">
+      <div class="hero-left">
+
+        <div id="video-1">
+          <img id="img-11" src="assit/image/images.jpg">
+        </div>
+
+        <!-- ICON CATEGORIES -->
+        <section class="cat-grid container" aria-label="دسته آیکون‌ها">
+          <!-- هر آیتم: رنگ و آیکون جدا -->
+          <div class="cat-item" onclick="openCategory('occasions')">
+            <div class="cat-icon"> <a href="category.html?type=occasions"> <img id="gift-logo"src="assit/image/gihef.png"></a></div>
+                
+            <div class="cat-title">مناسبت‌ها</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('men')">
+            <div class="cat-icon"> <a href="category.html?type=men"> <img id="mans"src="assit/image/man.png" alt=""></a></div>
+            <div class="cat-title">هدیه آقایان</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('women')">
+            <div class="cat-icon" > <a href="category.html?type=women"> <img id="loves"
+                src="assit/image/woman.png"></a></div>
+            <div class="cat-title">هدیه خانم‌ها</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('budget')">
+            <div class="cat-icon"> <a href="category.html?type=budget"> <img id="loves"
+                src="assit/image/money(1).jpg"></a></div>
+            <div class="cat-title">بر اساس بودجه</div>
+          </div>
+
+      
+          <div class="cat-item" onclick="openCategory('best')">
+            <div class="cat-icon"> <a href="category.html?type=best"> <img id="loves" src="assit/image/lux.png" alt=""></a></div>
+            <div class="cat-title">بهترین‌ها</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('plants')">
+            <div class="cat-icon"> <a href="category.html?type=romantic"><img id="loves" src="assit/image/flower(1).jpg" alt=""></a>  </div>
+            <div class="cat-title">گل و گیاه</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('romantic')">
+            <div class="cat-icon" > <a href="category.html?type=romantic"> <img id="loves" src="assit/image/lovess(1).png" alt=""> </a> </div>
+            <div class="cat-title">عاشقانه</div>
+          </div>
+
+          <div class="cat-item" onclick="openCategory('fast')">
+            <div class="cat-icon" > <img id="loves" src="assit/image/sent(1).png" alt=""> </div>
+            <div class="cat-title">ارسال سریع</div>
+          </div>
+        </section>
+      </div>
+    </section>
+    
+  
+<!-- بخش: هدیه برای آقایان -->
+<section class="section" id="menSection">
+  <div class="section-head">
+    <h3>هدیه برای آقایان</h3>
+    <a class="link-more" href="category.html?type=men">نمایش همه</a>
+  </div>
+  <div class="card-grid" id="menGrid">
+    <!-- کارت‌ها توسط JS پر می‌شوند -->
+  </div>
+</section>
+
+<!-- بخش: هدیه برای خانم‌ها -->
+<section class="section" id="womenSection">
+  <div class="section-head">
+    <h3>هدیه برای خانم‌ها</h3>
+    <a class="link-more" href="category.html?type=women">نمایش همه</a>
+  </div>
+  <div class="card-grid" id="womenGrid">
+    <!-- کارت‌ها توسط JS پر می‌شوند -->
+  </div>
+</section>
+
+
+    <!-- بخش: هدیه برای مناسبت‌ها -->
+    <section class="section" id="occasions">
+      <div class="section-head">
+        <h3>هدیه برای مناسبت‌های مختلف</h3>
+        <a class="link-more" href="category.html?type=occasions">نمایش همه</a>
+      </div>
+      <div class="card-grid" id="occasionsGrid">
+        <!-- کارت‌ها توسط JS پر می‌شوند -->
+      </div>
+    </section>
+
+    <!-- بخش: هدیه برای بهترین‌ها -->
+    <section class="section">
+      <div class="section-head">
+        <h3>هدیه برای بهترین‌ها</h3>
+        <a class="link-more" href="category.html?type=best">نمایش همه</a>
+      </div>
+      <div class="card-grid" id="bestGrid"></div>
+    </section>
+
+
+    <!-- بخش: گل و گیاه -->
+<section class="section" id="plantsSection">
+  <div class="section-head">
+    <h3>گل و گیاه</h3>
+    <a class="link-more" href="category.html?type=plants">نمایش همه</a>
+  </div>
+  <div class="card-grid" id="plantsGrid">
+    <!-- کارت‌ها توسط JS پر می‌شوند -->
+  </div>
+</section>
+
+<!-- بخش: هدیه عاشقانه -->
+<section class="section" id="romanticSection">
+  <div class="section-head">
+    <h3>هدیه عاشقانه</h3>
+    <a class="link-more" href="category.html?type=romantic">نمایش همه</a>
+  </div>
+  <div class="card-grid" id="romanticGrid">
+    <!-- کارت‌ها توسط JS پر می‌شوند -->
+  </div>
+</section>
+
+
+    <!-- بخش: پیشنهادات با بودجه -->
+    <section class="section">
+      <div class="section-head">
+
+        <h3>بر اساس بودجه</h3>
+        <a class="link-more" href="category.html?type=budget">نمایش همه</a>
+      </div>
+      <div class="budget-strip">
+        <a href="category.html?type=budget&price=under50" class="chip">زیر ۵هزار</a>
+        <a href="category.html?type=budget&price=50-200" class="chip">۳۰۰۰-۲۰۰</a>
+        <a href="category.html?type=budget&price=200-500" class="chip">۲۰۰۰-۵۰۰</a>
+        <a href="category.html?type=budget&price=500+" class="chip">بلای ۵۰۰۰ هزار</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">آدرس محک :</h4>
+        <p style="font-size: 1.3rem; color: white;"> افعانستان , هرات  — چهار راهی امریت ابریشم پلازا _ مغازه ای شماره ۴۲</p>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/instagram-square.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/telegram.svg" alt=""></button>
+        <button><img style="height: 40px; width: 40px;" src="assit/logo/facebook-messenger.svg" alt=""></button>
+      </div>
+    
+      <div>
+        <h4 style="font-size: 1.3rem; color: white;">تماس</h4>
+        <p style="font-size: 1.3rem; color: white;">تلفن: 0791094423 </p>
+        <p style="font-size: 1.3rem; color: white;">ایمیل: mahak-onlineshop1@gmail.com</p>
+      </div>
+    </div>
+   
+  </footer>
+
+  <script src="js.js"></script>
+</body>
+
+</html>
